@@ -1,3 +1,20 @@
+# 0.3.41-alpha
+
+- Replace flat Dexterity, Archery and Magicka damage with configurable linear percentage multipliers; all default to +50% at level 50.
+- Scale standard arrows, crossbow fireworks, Draugr frost/fire projectiles and supported player-owned staff summons. Replace Utility 1.0.19's flat magic additions for Fireball and Sonorous staffs.
+- Add 30 level-50 skill/global XP sliders with server-authoritative operator/host editing, sync and JSON persistence.
+- Independently adjust mob, dragon, block/ore, fishing, cooking, bottle, trading and breeding blue XP weights, including zero.
+- Correct the skill grid offset again: runtime draw origin and widget anchors move one GUI pixel left.
+- Preserve defaults of every non-damage skill, player data, blacklist and prior mob/mining XP rates.
+
+# 0.3.40-alpha
+
+- Global blue LevelZ mob XP: +25%, including both dragon XP paths.
+- Global blue LevelZ mining XP: −75%, retaining the 0.3.39 blacklist and ordinary Minecraft XP.
+- Fractional XP awards round probabilistically without introducing a minimum-one floor.
+- Shift the skill grid, icons, text, and actual clickable widgets one GUI pixel left; preserve panel size and tab anchors.
+- No dependency, balance cap, player data, or config schema changes.
+
 # 0.3.39-alpha
 
 - Add a configurable block blacklist for blue LevelZ XP.

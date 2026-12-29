@@ -21,7 +21,7 @@ public abstract class MiningOreDropsMixin {
         int level = SkillUtil.level(entity, Skill.MINING);
         String id = class_7923.field_41175.method_10221(state.method_26204()).method_12832();
         boolean ore = state.method_26204() instanceof class_2431 || id.endsWith("_ore") || id.equals("ancient_debris");
-        if (!(entity instanceof class_1657) || level <= 0 || !ore
+        if (!(entity instanceof class_1657) || level <= 0 || com.goosker.levelzoverhaul.BalanceConfig.get(com.goosker.levelzoverhaul.BalanceConfig.Setting.ORE_YIELD) == 100 || !ore
                 || class_1890.method_8225(class_1893.field_9099, tool) > 0) {
             return state.method_26189(builder);
         }

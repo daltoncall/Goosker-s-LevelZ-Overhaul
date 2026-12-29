@@ -93,9 +93,8 @@ public abstract class SkillScreenMixin {
     private void goosker$renderMainLayout(class_332 context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         // Opaque card patches cover LevelZ's old skill labels while keeping its actual
         // icon/+ widgets alive. The top summary is repainted at TAIL so nothing old can bleed through.
-        context.method_25290(GOOSKER_MAIN_OVERLAY, x, y, 0.0F, 0.0F, 200, 215, 200, 215);
-
         com.goosker.levelzoverhaul.SkillPanelFrame.draw(context, x, y, 200, 215);
+        context.method_25290(GOOSKER_MAIN_OVERLAY, x - 1, y, 0.0F, 0.0F, 200, 215, 200, 215);
 
         final int white = 0xF2F2F2;
         final int muted = 0xB8B8B8;
@@ -107,7 +106,7 @@ public abstract class SkillScreenMixin {
         for (int i = 0; i < roster.length; i++) {
             int col = i < 5 ? 0 : 1;
             int row = i < 5 ? i : i - 5;
-            int cardX = x + (col == 0 ? 4 : 102);
+            int cardX = x + (col == 0 ? 2 : 100);
             int cardY = y + 84 + row * 25;
             int textX = cardX + 30;
             int level = playerStatsManager.getSkillLevel(roster[i]);
@@ -172,7 +171,7 @@ public abstract class SkillScreenMixin {
         for (int i = 0; i < 10; i++) {
             int col = i < 5 ? 0 : 1;
             int row = i < 5 ? i : i - 5;
-            int iconX = x + (col == 0 ? 10 : 108);
+            int iconX = x + (col == 0 ? 8 : 106);
             int iconY = y + 87 + row * 25;
             context.method_25290(SkillIconTextures.MAIN_ICON_BG, iconX, iconY, 0.0F, 0.0F, 18, 18, 18, 18);
             context.method_25290(SkillIconTextures.forDisplayIndex(i), iconX, iconY, 0.0F, 0.0F, 18, 18, 18, 18);
@@ -213,7 +212,7 @@ public abstract class SkillScreenMixin {
         remap = false
     )
     private int goosker$shiftSkillIconX(int originalX) {
-        return originalX >= x + 100 ? x + 108 : x + 10;
+        return originalX >= x + 100 ? x + 106 : x + 8;
     }
 
     // LevelZ places the 16px skill icons at y+90 and the 13px + buttons at y+92.
@@ -267,7 +266,7 @@ public abstract class SkillScreenMixin {
         remap = false
     )
     private int goosker$moveRightColumnPlusButton(int originalX) {
-        return originalX >= x + 170 ? x + 180 : x + 82;
+        return originalX >= x + 170 ? x + 178 : x + 80;
     }
 
     // LibZ refuses tab clicks whenever any child widget remains focused. Clicking a LevelZ + button

@@ -39,12 +39,12 @@ public abstract class PlayerEntityAgilityMiningMixin {
     private float goosker$agilitySafeFall(float fallDistance) {
         int agility = SkillUtil.level(this, Skill.AGILITY);
         // Vanilla starts taking damage after ~3 blocks. Add up to 22 safe blocks => ~25 total at 50.
-        return Math.max(0.0F, fallDistance - agility * (22.0F / 50.0F));
+        return Math.max(0.0F, fallDistance - (float) com.goosker.levelzoverhaul.BalanceConfig.at(com.goosker.levelzoverhaul.BalanceConfig.Setting.SAFE_FALL, agility));
     }
 
     @Inject(method = "method_7351(Lnet/minecraft/class_2680;)F", at = @At("RETURN"), cancellable = true, remap = false)
     private void goosker$miningEfficiency(class_2680 state, CallbackInfoReturnable<Float> cir) {
         int mining = SkillUtil.level(this, Skill.MINING);
-        cir.setReturnValue(cir.getReturnValue() * (1.0F + mining * 0.01F));
+        cir.setReturnValue(cir.getReturnValue() * (1.0F + (float) com.goosker.levelzoverhaul.BalanceConfig.fraction(com.goosker.levelzoverhaul.BalanceConfig.Setting.MINING_SPEED, mining)));
     }
 }

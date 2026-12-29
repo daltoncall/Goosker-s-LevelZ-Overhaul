@@ -3,6 +3,7 @@ package com.goosker.levelzoverhaul;
 import net.fabricmc.api.ModInitializer;
 import net.levelz.config.LevelzConfig;
 import net.levelz.init.ConfigInit;
+import static com.goosker.levelzoverhaul.BalanceConfig.Setting.*;
 
 /** Mechanical half of Goosker's ten-skill LevelZ overhaul. */
 public final class GooskerLevelZOverhaul implements ModInitializer {
@@ -11,11 +12,14 @@ public final class GooskerLevelZOverhaul implements ModInitializer {
     @Override
     public void onInitialize() {
         BlockXpConfig.load();
+        BalanceConfig.load();
+        BalanceNetworking.initServer();
         applyBonuses();
     }
 
     /** Also invoked after LevelZ installs its actual config instance. */
     public static void applyBonuses() {
+        BalanceConfig.load();
         LevelzConfig c = ConfigInit.CONFIG;
         if (c == null) return;
 
@@ -27,24 +31,24 @@ public final class GooskerLevelZOverhaul implements ModInitializer {
 
         // HEALTH -> Vigor: +1 HP/level = +25 hearts at 50.
         c.healthBase = 20.0D;
-        c.healthBonus = 1.0D;
+        c.healthBonus = BalanceConfig.get(HEALTH)*2.0/50.0;
         c.healthAbsorptionBonus = 0.0F;
 
-        // STRENGTH -> Dexterity: +5 melee damage at 50.
+        // STRENGTH -> Dexterity: percentage melee damage handled by our temporary attribute modifier.
         c.attackBase = 1.0D;
-        c.attackBonus = 0.1D;
+        c.attackBonus = 0.0D;
         c.attackDoubleDamageChance = 0.0F;
         c.attackCritDmgBonus = 0.0F;
 
         // AGILITY -> Agility: about +20% movement speed at 50.
         c.movementBase = 0.1D;
-        c.movementBonus = 0.0004D;
+        c.movementBonus = BalanceConfig.get(MOVEMENT)*0.1/5000.0;
         c.movementMissChance = 0.0F;
         c.movementFallBonus = 0.0F;
 
         // DEFENSE -> Vitality: +5 armor at 50; toughness is addon-handled.
         c.defenseBase = 0.0D;
-        c.defenseBonus = 0.1D;
+        c.defenseBonus = BalanceConfig.get(ARMOR)/50.0;
         c.defenseReflectChance = 0.0F;
 
         // Retired skills.
@@ -57,20 +61,20 @@ public final class GooskerLevelZOverhaul implements ModInitializer {
         c.staminaHealthBonus = 0.0F;
         c.staminaFoodBonus = 0.0F;
 
-        // ARCHERY -> Archery: +5 bow/crossbow damage at 50.
+        // ARCHERY -> Archery: percentage arrow damage handled at impact.
         c.archeryInaccuracyBonus = 0.0F;
-        c.archeryBowExtraDamage = 0.1F;
-        c.archeryCrossbowExtraDamage = 0.1F;
+        c.archeryBowExtraDamage = 0.0F;
+        c.archeryCrossbowExtraDamage = 0.0F;
         c.archeryDoubleDamageChance = 0.0F;
 
         // TRADE -> Bartering: 95% discount at 50 and +200% trade XP (3x total).
-        c.tradeBonus = 1.9D;
-        c.tradeXPBonus = 0.04F;
+        c.tradeBonus = BalanceConfig.get(TRADE_DISCOUNT)/50.0;
+        c.tradeXPBonus = BalanceConfig.get(TRADE_XP)/5000.0F;
         c.tradeReputation = true;
 
         // SMITHING -> Smithing: 100% durability conservation and 50% anvil discount at 50.
-        c.smithingToolChance = 0.02F;
-        c.smithingCostBonus = 0.01F;
+        c.smithingToolChance = BalanceConfig.get(DURABILITY)/5000.0F;
+        c.smithingCostBonus = BalanceConfig.get(ANVIL)/5000.0F;
 
         // MINING -> Mining: custom 1x -> 3x ore drops; no Fortune stacking.
         c.miningOreChance = 0.0F;
@@ -85,7 +89,7 @@ public final class GooskerLevelZOverhaul implements ModInitializer {
 
         // ALCHEMY -> Magicka: native potion amplifier chance; magic damage is addon-handled.
         c.alchemyEnchantmentChance = 0.0F;
-        c.alchemyPotionChance = 0.02F;
+        c.alchemyPotionChance = BalanceConfig.get(POTION)/5000.0F;
 
         // Keep progression additive / Vanilla+ rather than gating vanilla play.
         c.miningProgression = false;

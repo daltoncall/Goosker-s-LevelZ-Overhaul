@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "goosker_levelz_overhaul",
-  "version": "0.3.39-alpha",
+  "version": "0.3.41-alpha",
   "name": "Goosker's LevelZ Overhaul",
   "description": "Ten-skill LevelZ overhaul for Goosker's Medieval Modpack.",
   "authors": [
@@ -11,6 +11,12 @@
   "entrypoints": {
     "main": [
       "com.goosker.levelzoverhaul.GooskerLevelZOverhaul"
+    ],
+    "client": [
+      "com.goosker.levelzoverhaul.BalanceClient"
+    ],
+    "modmenu": [
+      "com.goosker.levelzoverhaul.BalanceModMenu"
     ]
   },
   "mixins": [
@@ -24,11 +30,13 @@
     "levelz": "1.4.13",
     "mebahelcreaturesdraugr": ">=1.8.3",
     "mebahels-api": ">=1.0.18-fabric-1.20.1",
-    "rightclickharvest": "4.6.1+1.20.1"
+    "rightclickharvest": "4.6.1+1.20.1",
+    "cloth-config2": ">=11.1.106"
   },
   "suggests": {
     "flow": "2.2.0+1.20.1",
     "satisfying_buttons": "1.1.2",
-    "mebahelcreaturesdwarven": ">=1.1.1"
+    "mebahelcreaturesdwarven": ">=1.1.1",
+    "modmenu": ">=7.2.2"
   }
 }

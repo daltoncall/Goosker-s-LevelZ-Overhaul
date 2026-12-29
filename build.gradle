@@ -37,6 +37,8 @@ dependencies {
 
     // Optional integration referenced directly at compile time.
     modCompileOnly "maven.modrinth:satisfying-buttons:1.1.2"
+    modCompileOnly "maven.modrinth:mOgUt4GM:lEkperf6"
+    modImplementation "maven.modrinth:9s6osm5g:2xQdCMyG"
 }
 
 processResources {
@@ -44,7 +46,7 @@ processResources {
     filesMatching("fabric.mod.json") {
         // The checked-in file already contains the release version; keeping this
         // replacement makes future version bumps straightforward.
-        filter { line -> line.replace('"version": "0.3.39-alpha"', '"version": "' + project.version + '"') }
+        filter { line -> line.replace('"version": "0.3.41-alpha"', '"version": "' + project.version + '"') }
     }
 }
 

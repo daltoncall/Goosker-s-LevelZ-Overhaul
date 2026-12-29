@@ -8,9 +8,6 @@
     "HusbandryCropMixin",
     "RightClickHarvestHusbandryMixin",
     "ServerPlayerVitalityMixin",
-    "FrostbiteProjectileMixin",
-    "FrostSpikeProjectileMixin",
-    "FireboltProjectileMixin",
     "AbstractFurnaceBlockUseMixin",
     "AbstractFurnaceBlockEntityMixin",
     "FurnaceScreenHandlerAccess",
@@ -18,7 +15,11 @@
     "HusbandryBreedingMixin",
     "LevelzConfigInitMixin",
     "MiningOreDropsMixin",
-    "BlockLevelzXpBlacklistMixin"
+    "BlockLevelzXpBlacklistMixin",
+    "XpBalanceTargets",
+    "DamageImpactMixin",
+    "UtilityMagicTargets",
+    "UtilityMagicTooltipTarget"
   ],
   "client": [
     "SkillScreenMixin",
@@ -30,5 +31,6 @@
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "plugin": "com.goosker.levelzoverhaul.XpBalanceMixinPlugin"
 }

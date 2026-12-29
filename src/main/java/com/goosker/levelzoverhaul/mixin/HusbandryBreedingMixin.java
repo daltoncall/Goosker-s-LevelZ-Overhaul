@@ -35,11 +35,11 @@ public abstract class HusbandryBreedingMixin {
         int level = player instanceof PlayerStatsManagerAccess access
             ? access.getPlayerStatsManager().getSkillLevel(Skill.FARMING) : 0;
         float exact = (self.method_6051().method_43048(7) + 1)
-            * (1.0F + com.goosker.levelzoverhaul.BalanceValues.xpBonus(level));
+            * (1.0F + com.goosker.levelzoverhaul.BalanceValues.breedingXpBonus(level));
         int xp = (int) exact;
         if (self.method_6051().method_43057() < exact - xp) xp++;
         net.levelz.entity.LevelExperienceOrbEntity.spawn(world,
-            self.method_19538().method_1031(0.0D, 0.1D, 0.0D), xp);
+            self.method_19538().method_1031(0.0D, 0.1D, 0.0D), com.goosker.levelzoverhaul.XpBalance.breeding(xp));
     }
 
     // This point is reached only when vanilla created and spawned a real offspring.

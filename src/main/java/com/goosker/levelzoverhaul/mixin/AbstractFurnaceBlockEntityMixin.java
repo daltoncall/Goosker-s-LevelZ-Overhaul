@@ -69,7 +69,7 @@ public abstract class AbstractFurnaceBlockEntityMixin implements SmithingFurnace
         int smithing = SkillUtil.level(player, Skill.SMITHING);
         if (smithing <= 0) return;
 
-        double reduction = Math.min(smithing, 50) / 100.0D;
+        double reduction = com.goosker.levelzoverhaul.BalanceConfig.fraction(com.goosker.levelzoverhaul.BalanceConfig.Setting.FUEL, smithing);
         int extended = (int) Math.round(original / (1.0D - reduction));
         cir.setReturnValue(Math.max(original, extended));
     }
@@ -93,7 +93,7 @@ public abstract class AbstractFurnaceBlockEntityMixin implements SmithingFurnace
             int smithing = SkillUtil.level(player, Skill.SMITHING);
             if (smithing > 0) {
                 class_1863 recipes = world.method_8433();
-                float bonusMultiplier = com.goosker.levelzoverhaul.BalanceValues.xpBonus(smithing);
+                float bonusMultiplier = com.goosker.levelzoverhaul.BalanceValues.smeltingXpBonus(smithing);
                 float bonusXp = 0.0F;
 
                 for (Object2IntMap.Entry<class_2960> entry : field_11986.object2IntEntrySet()) {

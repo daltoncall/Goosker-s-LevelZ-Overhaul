@@ -1,14 +1,9 @@
-0.3.39-alpha validation
+0.3.41-alpha validation
 
-- Full source compiles to Java 17 bytecode (class version 61).
-- Config tests passed: defaults, exact IDs, wildcards, empty list, malformed JSON retention.
-- 16 actual Fabric server runtime checks passed with LevelZ 1.4.13.
-- The transformed Block.dropExperience method preserves normal XP for each vanilla sculk block and suppresses blue XP; diamond ore keeps both XP types when unlisted.
-- Editing the config to blacklist diamond ore blocks its blue XP and preserves normal XP; removing sculk restores its blue XP.
-- doTileDrops=false preserves the normal suppression of both XP types.
-- Test positions are air, confirming matching uses the originating block rather than looking up a removed block in the world.
-- Deeper and Darker 1.3.3-plus JAR inspected: all 51 sculk-named block loot-table IDs match the default deeperdarker:*sculk* pattern. Its sculk jaw uses Block.dropExperience; gloomy/infested sculk inherit the sculk behavior.
-- Deeper and Darker itself was not loaded in the runtime test. Tests used the actual Minecraft/LevelZ drop method and the inspected registry IDs.
-- Runtime fixture omitted unrelated Draugr and RightClickHarvest dependencies using a test-only Fabric dependency override. Release dependencies are unchanged.
-- All previous JAR entries are byte-identical except the initializer, version metadata, and mixin list; the new config and blacklist classes are added. No existing gameplay/UI class was replaced.
-- No full-modpack or graphical playtest performed.
+- Full source compiled with Java source/target 17; all release class files target Java 17.
+- Dedicated Fabric 1.20.1/LevelZ 1.4.13 fixture passed 25 runtime checks. 5 damage knife -> 7.5 and 10 damage axe -> 15 with actual player attack attribute; no duplicate modifiers; level 25 -> 12.5; actual transformed arrow hit applied 6 damage from 4. Tested custom 80% melee, 20% bow, 100% crossbow and 75% staff settings, config save, zero XP rates, custom ore/health/offspring and packet integer roundtrip. All native XP source classes transformed.
+- 2,005 arithmetic checks passed for default quarter-scale XP. Additional configurable weights use the same unbiased percent rounding.
+- All 13 client prelaunch class-transform checks passed with Satisfying Buttons 1.1.2 and Mod Menu 7.2.2, including SkillScreen, SkillInfoScreen, BalanceModMenu and BalanceClient.
+- 5 ASM BasicVerifier checks on actual Utility 1.0.19 and Deeper and Darker 1.3.3-plus classes verified replacement of old flat MagicDamage calls and native Sonorous staff hook. Draugr 1.8.7 and Dwarven 1.1.1 projectile/source and summon owner methods inspected.
+- Isolated client/server fixture omitted the unrelated Draugr/RightClickHarvest mod dependencies via test-only dependency override; full utility, actual staff combat, Better Combat dual-wield, connected-client packet exchange and visual UI were not live-playtested. Production dependencies remain intact.
+- No player data schema change. No change to the previous XP blacklist file.

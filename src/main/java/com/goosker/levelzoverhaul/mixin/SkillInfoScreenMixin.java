@@ -1,5 +1,7 @@
 package com.goosker.levelzoverhaul.mixin;
 
+import static com.goosker.levelzoverhaul.BalanceConfig.Setting.*;
+import com.goosker.levelzoverhaul.BalanceConfig;
 import java.util.Locale;
 import com.goosker.levelzoverhaul.BreedingBonus;
 import net.minecraft.class_2561;
@@ -280,46 +282,46 @@ public abstract class SkillInfoScreenMixin {
     private static SkillBonusLine[] goosker$bonuses(Skill skill, int level) {
         return switch (skill) {
             case HEALTH -> new SkillBonusLine[]{
-                new SkillBonusLine("Max Health: ", "+" + goosker$one(level * 0.5) + " hearts", 0, GREEN)
+                new SkillBonusLine("Max Health: ", "+" + goosker$one(BalanceConfig.at(HEALTH, level)) + " hearts", 0, GREEN)
             };
             case STRENGTH -> new SkillBonusLine[]{
-                new SkillBonusLine("Melee Damage: ", "+" + goosker$one(level * 0.1), 1, GREEN)
+                new SkillBonusLine("Melee Damage: ", "+" + goosker$percent(BalanceConfig.at(MELEE, level)) + "%", 1, GREEN)
             };
             case AGILITY -> new SkillBonusLine[]{
-                new SkillBonusLine("Movement Speed: ", "+" + goosker$percent(level * 0.4) + "%", 2, GREEN),
-                new SkillBonusLine("Exhaustion Used: ", "-" + goosker$percent(level * 2.0) + "%", 2, GREEN),
-                new SkillBonusLine("Safe Fall: ", "+" + goosker$one(level * (22.0 / 50.0)) + " blocks", 2, GREEN)
+                new SkillBonusLine("Movement Speed: ", "+" + goosker$percent(BalanceConfig.at(MOVEMENT, level)) + "%", 2, GREEN),
+                new SkillBonusLine("Exhaustion Used: ", "-" + goosker$percent(BalanceConfig.at(EXHAUSTION, level)) + "%", 2, GREEN),
+                new SkillBonusLine("Safe Fall: ", "+" + goosker$one(BalanceConfig.at(SAFE_FALL, level)) + " blocks", 2, GREEN)
             };
             case DEFENSE -> new SkillBonusLine[]{
-                new SkillBonusLine("Armor: ", "+" + goosker$one(level * 0.1), 3, GREEN),
-                new SkillBonusLine("Toughness: ", "+" + goosker$one(level * 0.2), 3, GREEN)
+                new SkillBonusLine("Armor: ", "+" + goosker$one(BalanceConfig.at(ARMOR, level)), 3, GREEN),
+                new SkillBonusLine("Toughness: ", "+" + goosker$one(BalanceConfig.at(TOUGHNESS, level)), 3, GREEN)
             };
             case ARCHERY -> new SkillBonusLine[]{
-                new SkillBonusLine("Bow Damage: ", "+" + goosker$one(level * 0.1), 6, GREEN),
-                new SkillBonusLine("Crossbow Damage: ", "+" + goosker$one(level * 0.1), 6, GREEN)
+                new SkillBonusLine("Bow Damage: ", "+" + goosker$percent(BalanceConfig.at(BOW, level)) + "%", 6, GREEN),
+                new SkillBonusLine("Crossbow Damage: ", "+" + goosker$percent(BalanceConfig.at(CROSSBOW, level)) + "%", 6, GREEN)
             };
             case TRADE -> new SkillBonusLine[]{
-                new SkillBonusLine("Trade Discount: ", goosker$percent(level * 1.9) + "%", 7, GREEN),
-                new SkillBonusLine("Trade XP: ", "+" + goosker$percent(level * 4.0) + "%", 7, GREEN)
+                new SkillBonusLine("Trade Discount: ", goosker$percent(BalanceConfig.at(TRADE_DISCOUNT, level)) + "%", 7, GREEN),
+                new SkillBonusLine("Trade XP: ", "+" + goosker$percent(BalanceConfig.at(TRADE_XP, level)) + "%", 7, GREEN)
             };
             case SMITHING -> new SkillBonusLine[]{
-                new SkillBonusLine("Durability Saved: ", goosker$percent(level * 2.0) + "%", 8, GREEN),
-                new SkillBonusLine("Anvil XP Discount: ", goosker$percent(level * 1.0) + "%", 8, GREEN),
-                new SkillBonusLine("Fuel Consumption: ", "-" + goosker$percent(level * 1.0) + "%", 8, GREEN),
-                new SkillBonusLine("Smelting XP: ", goosker$percent(100.0 + level * 2.0) + "%", 8, GREEN)
+                new SkillBonusLine("Durability Saved: ", goosker$percent(BalanceConfig.at(DURABILITY, level)) + "%", 8, GREEN),
+                new SkillBonusLine("Anvil XP Discount: ", goosker$percent(BalanceConfig.at(ANVIL, level)) + "%", 8, GREEN),
+                new SkillBonusLine("Fuel Consumption: ", "-" + goosker$percent(BalanceConfig.at(FUEL, level)) + "%", 8, GREEN),
+                new SkillBonusLine("Smelting XP: ", goosker$percent(100.0 + BalanceConfig.at(SMELTING_XP, level)) + "%", 8, GREEN)
             };
             case MINING -> new SkillBonusLine[]{
-                new SkillBonusLine("Mining Speed: ", "+" + goosker$percent(level * 1.0) + "%", 9, GREEN),
+                new SkillBonusLine("Mining Speed: ", "+" + goosker$percent(BalanceConfig.at(MINING_SPEED, level)) + "%", 9, GREEN),
                 new SkillBonusLine("Ore Drops: ", com.goosker.levelzoverhaul.BalanceValues.oreDisplay(level), 9, GREEN)
             };
             case FARMING -> new SkillBonusLine[]{
-                new SkillBonusLine("Avg. Bonus Produce: ", goosker$percent(100.0 + level * 12.0) + "%", 10, GREEN),
+                new SkillBonusLine("Avg. Bonus Produce: ", goosker$percent(100.0 + com.goosker.levelzoverhaul.BalanceValues.produceExtras(level)*100.0) + "%", 10, GREEN),
                 new SkillBonusLine("Breed Twins: ", BreedingBonus.display(level), 0, GREEN),
-                new SkillBonusLine("Breeding XP: ", goosker$percent(100.0 + level * 2.0) + "%", 11, GREEN)
+                new SkillBonusLine("Breeding XP: ", goosker$percent(100.0 + BalanceConfig.at(BREEDING_XP, level)) + "%", 11, GREEN)
             };
             case ALCHEMY -> new SkillBonusLine[]{
-                new SkillBonusLine("Magic Damage: ", "+" + goosker$one(level * 0.1), 11, GREEN),
-                new SkillBonusLine("Potion Boost Chance: ", goosker$percent(level * 2.0) + "%", 11, GREEN)
+                new SkillBonusLine("Magic Damage: ", "+" + goosker$percent(BalanceConfig.at(MAGIC, level)) + "%", 11, GREEN),
+                new SkillBonusLine("Potion Boost Chance: ", goosker$percent(BalanceConfig.at(POTION, level)) + "%", 11, GREEN)
             };
             default -> new SkillBonusLine[]{};
         };

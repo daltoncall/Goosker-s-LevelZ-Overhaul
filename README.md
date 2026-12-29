@@ -1,6 +1,24 @@
-# Goosker's LevelZ Overhaul — 0.3.39-alpha
+# Goosker's LevelZ Overhaul — 0.3.41-alpha
 
 Fabric Minecraft 1.20.1 addon for LevelZ 1.4.13. Carries forward all 0.3.37 fixes.
+
+## Configurable balance (0.3.41)
+
+Open **Mods → Goosker's LevelZ Overhaul → Config** using Mod Menu 7.2.2 and Cloth Config. The skill categories contain 22 independent maximum-at-level-50 sliders. Values ramp linearly from zero bonus at level 0. Point-based bonuses are labeled in hearts, points, blocks, or extra offspring instead of percentages. The Global XP category contains eight sliders for blue XP source weights. Setting any of these to zero disables that source's blue orbs. The default mob/dragon rate is 125% and block/ore rate is 25%; others remain at 100% of the previous award.
+
+The server is authoritative; operators (permission level 2+) and the integrated-server host can change values in-game. Connected clients receive a snapshot. Non-operators see a read-only screen. At the title screen edits affect the local instance only. Dedicated server alternative: edit `config/goosker_levelz_balance.json` while the server is stopped, then restart. Existing `goosker_levelz_overhaul.json` sculk blacklist is retained.
+
+Damage is percentage-based rather than a flat addition. Level-50 defaults: Dexterity melee +50%, Archery bow and crossbow +50% each, Magicka spells and supported staff summons +50%. For melee this is a temporary MULTIPLY_TOTAL attack attribute modifier, so 5 → 7.5 and 10 → 15; existing weapon attack speed, cooldown, armor and modifiers are not changed. Arrows and crossbow rockets scale their actual pre-mitigation hit. Frostbite/frost spike/firebolt, supported player-owned Dwarven/Atronach summons, native Sonorous staff and Utility 1.0.19's Fireball and Sonorous staff damage calculations are covered. Utility's legacy flat additions are replaced, not stacked. All previous skill caps, player data and existing XP sources are preserved by default except the requested percentage damage rebalance.
+
+The skill cards move another one GUI pixel left using a runtime draw-coordinate shift; the icons, labels and clickable widgets follow. This leaves the right frame visible even with a resource-pack override of the card texture.
+
+## XP balance and skill grid (0.3.40)
+
+- Blue LevelZ XP from mob deaths (including the Ender Dragon): 125% of the previous award.
+- Blue LevelZ XP from XP-dropping blocks: 25% of the previous award.
+- The multipliers apply after existing LevelZ settings and level scaling. Fractional awards use unbiased probabilistic rounding, including awards below one XP.
+- Normal green Minecraft XP, sculk blacklist, spawner-mob policy, and all other XP sources are unchanged. Existing orbs and earned skill progression are not modified.
+- The entire two-column skill grid, including artwork and interactive controls, moves one GUI pixel left.
 
 ## Block XP blacklist (0.3.39)
 

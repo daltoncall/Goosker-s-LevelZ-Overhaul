@@ -29,25 +29,39 @@ public final class BlockXpRuntimeTest implements ModInitializer {
                         "minecraft:sculk_shrieker", "minecraft:calibrated_sculk_sensor", "minecraft:diamond_ore"}) {
                     var block = class_7923.field_41175.method_10223(new class_2960(id));
                     int vanillaBefore = vanilla(world), blueBefore = blue(world);
-                    drop.invoke(block, world, pos.method_10069(x += 4, 0, 0), 7);
-                    check(vanilla(world) - vanillaBefore == 7, id + " keeps seven normal XP");
-                    check(blue(world) - blueBefore == (id.equals("minecraft:diamond_ore") ? 7 : 0), id + " blue XP policy");
+                    drop.invoke(block, world, pos.method_10069(x += 4, 0, 0), 8);
+                    check(vanilla(world) - vanillaBefore == 8, id + " keeps eight normal XP");
+                    check(blue(world) - blueBefore == (id.equals("minecraft:diamond_ore") ? 2 : 0), id + " blue XP policy");
                 }
                 var config = Path.of("config/goosker_levelz_overhaul.json");
                 Files.writeString(config, "{\"levelzXpBlockBlacklist\":[\"minecraft:diamond_ore\"]}");
                 BlockXpConfig.load(config);
                 int before = blue(world), normal = vanilla(world);
-                drop.invoke(class_7923.field_41175.method_10223(new class_2960("minecraft:diamond_ore")), world, pos.method_10069(28,0,0), 7);
+                drop.invoke(class_7923.field_41175.method_10223(new class_2960("minecraft:diamond_ore")), world, pos.method_10069(28,0,0), 8);
                 System.out.println("MANUAL_DELTA blue="+(blue(world)-before)+" vanilla="+(vanilla(world)-normal));
-                check(blue(world) == before && vanilla(world) - normal == 7, "manual exact ID blacklists diamonds and preserves normal XP");
-                drop.invoke(class_7923.field_41175.method_10223(new class_2960("minecraft:sculk")), world, pos.method_10069(32,0,0), 7);
-                check(blue(world) - before == 7, "removing sculk from config restores blue XP");
+                check(blue(world) == before && vanilla(world) - normal == 8, "manual exact ID blacklists diamonds and preserves normal XP");
+                drop.invoke(class_7923.field_41175.method_10223(new class_2960("minecraft:sculk")), world, pos.method_10069(32,0,0), 8);
+                check(blue(world) - before == 2, "removing sculk from config restores reduced blue XP");
                 var rules = world.method_8450();
                 rules.method_20746(class_1928.field_19392).method_20758(false, server);
                 before = blue(world); normal = vanilla(world);
-                drop.invoke(class_7923.field_41175.method_10223(new class_2960("minecraft:diamond_ore")), world, pos.method_10069(36,0,0), 7);
+                drop.invoke(class_7923.field_41175.method_10223(new class_2960("minecraft:diamond_ore")), world, pos.method_10069(36,0,0), 8);
                 check(blue(world) == before && vanilla(world) == normal, "doTileDrops false suppresses both XP types");
-                Files.writeString(Path.of("TEST_PASS"), checks + " block XP runtime checks passed");
+                net.levelz.init.ConfigInit.CONFIG.mobXPMultiplier = 4;
+                net.levelz.init.ConfigInit.CONFIG.spawnerMobXP = true;
+                var zombie = class_1299.field_6051.method_5883(world);
+                zombie.method_5808(40, 100, 0, 0, 0);
+                var hitTimer = class_1309.class.getDeclaredField("field_6238");
+                hitTimer.setAccessible(true); hitTimer.setInt(zombie, 100);
+                var xpDrop = class_1309.class.getDeclaredMethod("method_23883"); xpDrop.setAccessible(true);
+                var xpAmount = class_1309.class.getDeclaredMethod("method_6110"); xpAmount.setAccessible(true);
+                int baseXp = (Integer) xpAmount.invoke(zombie);
+                before = blue(world); normal = vanilla(world);
+                xpDrop.invoke(zombie);
+                check(baseXp > 0 && blue(world) - before == baseXp * 5, "zombie blue XP gets 1.25x existing 4x config");
+                check(vanilla(world) - normal == baseXp, "zombie normal XP unmodified");
+                Class.forName("net.minecraft.class_1510"); // verifies both dragon XP hooks transform
+                Files.writeString(Path.of("TEST_PASS"), checks + " XP runtime checks passed");
             } catch (Throwable t) {
                 t.printStackTrace();
                 try { Files.writeString(Path.of("TEST_FAIL"), t.toString()); } catch (Exception ignored) {}
